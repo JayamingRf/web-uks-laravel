@@ -12,6 +12,17 @@
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
 
                 <div class="bg-white p-6 rounded-lg shadow">
+                    <h3 class="text-gray-500">Total Kunjungan</h3>
+                    <p class="text-3xl font-bold">
+                        {{ $totalKunjungan }}
+                    </p>
+                    <a href="{{ route('kunjungan.index') }}"
+                       class="text-sm">
+                        Lihat Data Kunjungan →
+                    </a>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow">
                     <h3 class="text-gray-500">Total Siswa</h3>
                     <p class="text-3xl font-bold">
                         {{ $totalSiswa }}
@@ -33,16 +44,6 @@
                     </a>
                 </div>
 
-                <div class="bg-white p-6 rounded-lg shadow">
-                    <h3 class="text-gray-500">Total Kunjungan</h3>
-                    <p class="text-3xl font-bold">
-                        {{ $totalKunjungan }}
-                    </p>
-                    <a href="{{ route('kunjungan.index') }}"
-                       class="text-sm">
-                        Lihat Data Kunjungan →
-                    </a>
-                </div>
 
             </div>
 
