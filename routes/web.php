@@ -2,8 +2,6 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-
-
 // IMPORT CONTROLLER
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\DashboardController;
@@ -11,18 +9,15 @@ use App\Http\Controllers\SiswaController;
 use App\Http\Controllers\ObatController;
 use App\Http\Controllers\KunjunganController;
 
-
 // HALAMAN UTAMA
 Route::get('/', function () {
     return view('welcome');
 });
 
-
 // DASHBOARD
 Route::get('/dashboard', [DashboardController::class, 'index'])
     ->middleware(['auth'])
     ->name('dashboard');
-
 
 // ROUTE YANG MEMERLUKAN LOGIN
 Route::middleware('auth')->group(function () {
@@ -36,8 +31,6 @@ Route::middleware('auth')->group(function () {
 
     Route::delete('/profile', [ProfileController::class, 'destroy'])
         ->name('profile.destroy');
-
-
 
     // DATA SISWA
     // Export PDF Siswa
@@ -55,7 +48,6 @@ Route::middleware('auth')->group(function () {
     // CRUD Obat
     Route::resource('obat', ObatController::class);
 
-
     // DATA KUNJUNGAN
     // Export PDF Kunjungan
     Route::get('/kunjungan/export-pdf', [KunjunganController::class, 'exportPdf'])
@@ -65,7 +57,6 @@ Route::middleware('auth')->group(function () {
     Route::resource('kunjungan', KunjunganController::class);
 
 });
-
 
 // ROUTE LOGIN, REGISTER, LOGOUT (BREEZE)
 require __DIR__.'/auth.php';
