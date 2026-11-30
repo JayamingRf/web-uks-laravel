@@ -20,11 +20,14 @@ class SiswaController extends Controller
         return view('siswa.index', compact('siswaList'));
     }
 
+    //
     public function create(): View
     {
         return view('siswa.create');
     }
 
+
+    //
     public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
@@ -47,6 +50,7 @@ class SiswaController extends Controller
             ->with('success', 'Data siswa ' . $validated['nama'] . ' berhasil ditambahkan.');
     }
 
+    //
     public function show(Siswa $siswa): View
     {
         $siswa->load(['kunjungan' => function ($query) {
@@ -56,11 +60,13 @@ class SiswaController extends Controller
         return view('siswa.show', compact('siswa'));
     }
 
+    //
     public function edit(Siswa $siswa): View
     {
         return view('siswa.edit', compact('siswa'));
     }
 
+    //
     public function update(Request $request, Siswa $siswa): RedirectResponse
     {
         $validated = $request->validate([
@@ -83,6 +89,7 @@ class SiswaController extends Controller
             ->with('success', 'Data siswa ' . $siswa->nama . ' berhasil diperbarui.');
     }
 
+    //
     public function destroy(Siswa $siswa): RedirectResponse
     {
         if ($siswa->kunjungan()->exists()) {
@@ -97,6 +104,7 @@ class SiswaController extends Controller
             ->with('success', 'Data siswa ' . $nama . ' berhasil dihapus.');
     }
 
+    //
     public function exportPdf(): Response
     {
         $siswaList = Siswa::withCount('kunjungan')->orderBy('nama')->get();

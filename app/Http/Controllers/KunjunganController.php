@@ -32,6 +32,7 @@ class KunjunganController extends Controller
         return view('kunjungan.index', compact('kunjunganList', 'ringkasan'));
     }
 
+    //
     public function create(): View
     {
         $siswaList = Siswa::orderBy('nama')->get();
@@ -40,6 +41,7 @@ class KunjunganController extends Controller
         return view('kunjungan.create', compact('siswaList', 'obatList'));
     }
 
+    //
     public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
@@ -78,6 +80,7 @@ class KunjunganController extends Controller
             ->with('success', 'Data kunjungan UKS berhasil dicatat dan stok obat telah diperbarui.');
     }
 
+    //
     public function show(Kunjungan $kunjungan): View
     {
         $kunjungan->load(['siswa', 'obat']);
@@ -93,6 +96,7 @@ class KunjunganController extends Controller
         return view('kunjungan.edit', compact('kunjungan', 'siswaList', 'obatList'));
     }
 
+    //
     public function update(Request $request, Kunjungan $kunjungan): RedirectResponse
     {
         $validated = $request->validate([
@@ -138,6 +142,7 @@ class KunjunganController extends Controller
             ->with('success', 'Data kunjungan UKS berhasil diperbarui dan stok obat telah disesuaikan.');
     }
 
+    //
     public function destroy(Kunjungan $kunjungan): RedirectResponse
     {
         DB::transaction(function () use ($kunjungan) {
@@ -152,6 +157,7 @@ class KunjunganController extends Controller
             ->with('success', 'Data kunjungan berhasil dihapus dan stok obat dikembalikan.');
     }
 
+    //
     public function exportPdf(): Response
     {
         $kunjunganList = Kunjungan::with(['siswa', 'obat'])

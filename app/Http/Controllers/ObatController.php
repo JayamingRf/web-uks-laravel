@@ -21,11 +21,13 @@ class ObatController extends Controller
         return view('obat.index', compact('obatList'));
     }
 
+    //
     public function create(): View
     {
         return view('obat.create');
     }
 
+    //
     public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
@@ -58,6 +60,7 @@ class ObatController extends Controller
             ->with('success', 'Data obat ' . $validated['nama_obat'] . ' berhasil ditambahkan.');
     }
 
+    //
     public function show(Obat $obat): View
     {
         $obat->load(['kunjungan' => function ($query) {
@@ -67,11 +70,13 @@ class ObatController extends Controller
         return view('obat.show', compact('obat'));
     }
 
+    //
     public function edit(Obat $obat): View
     {
         return view('obat.edit', compact('obat'));
     }
 
+    //
     public function update(Request $request, Obat $obat): RedirectResponse
     {
         $validated = $request->validate([
@@ -115,6 +120,7 @@ class ObatController extends Controller
             ->with('success', 'Data obat ' . $obat->nama_obat . ' berhasil diperbarui.');
     }
 
+    //
     public function destroy(Obat $obat): RedirectResponse
     {
         if ($obat->kunjungan()->exists()) {
@@ -134,6 +140,7 @@ class ObatController extends Controller
             ->with('success', 'Data obat ' . $nama . ' berhasil dihapus.');
     }
 
+    //
     public function exportPdf(): Response
     {
         $obatList = Obat::orderBy('nama_obat')->get();
