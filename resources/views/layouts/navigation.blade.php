@@ -19,6 +19,11 @@
                         Dashboard
                     </x-nav-link>
 
+                    <x-nav-link :href="route('kunjungan.index')"
+                        :active="request()->routeIs('kunjungan.*')">
+                        Data Kunjungan
+                    </x-nav-link>
+
                     <x-nav-link :href="route('siswa.index')"
                         :active="request()->routeIs('siswa.*')">
                         Data Siswa
@@ -27,11 +32,6 @@
                     <x-nav-link :href="route('obat.index')"
                         :active="request()->routeIs('obat.*')">
                         Data Obat
-                    </x-nav-link>
-
-                    <x-nav-link :href="route('kunjungan.index')"
-                        :active="request()->routeIs('kunjungan.*')">
-                        Data Kunjungan
                     </x-nav-link>
 
                 </div>
